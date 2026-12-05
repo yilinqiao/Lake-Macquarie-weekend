@@ -6,64 +6,44 @@
 <title>Lake Macquarie 周末行程</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>
-  body{font-family:system-ui,Arial;background:#0b1220;color:#eaf2ff;margin:0;padding:0;line-height:1.6}
-  .wrap{max-width:1100px;margin:24px auto;padding:0 16px}
-  h1{font-size:28px;margin:0 0 12px}
-  .subtitle{color:#98a2b3;margin-bottom:18px}
-  .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
-  .card{background:#121a2a;border-radius:16px;padding:16px;border:1px solid #1f2937}
-  .slot{background:#0f172a;border:1px solid #233046;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:92px 1.2fr 1fr;gap:10px;align-items:center;margin-bottom:8px}
-  .slot .time{font-weight:700;color:#e2e8f0}
-  .slot .place{font-weight:600}
-  .slot .note{color:#98a2b3;font-size:13px}
-  .slot .note a{color:#fff; text-decoration:underline}
-  .legend{display:flex;gap:14px;align-items:center;margin:8px 0 0}
-  .dot{width:12px;height:12px;border-radius:50%}
-  .badge{display:inline-flex;align-items:center;gap:6px;background:#0f172a;border:1px solid #233046;border-radius:999px;padding:6px 10px;margin-right:8px}
-  #map{height:560px;border-radius:16px;overflow:hidden;margin-top:12px}
-  .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;border:2px solid rgba(255,255,255,.9);text-shadow:0 1px 1px rgba(0,0,0,.6);opacity:0.8}
-  .num.red{background:#ef4444}
-  .num.blue{background:#3b82f6}
-  @media (max-width: 950px){.grid{grid-template-columns:1fr}#map{height:440px}.slot{grid-template-columns:84px 1fr}.slot .note{grid-column:1/-1}}
-</style>
+<style>:root{--ink:#173b53;--green:#42674c;--paper:#fffaf0;--gold:#f5d78c;--line:#e6dcc7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#f7f1e5;color:#243b3d;margin:0;line-height:1.65}.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 40px}.hero{position:relative;overflow:hidden;border-radius:26px;padding:36px 32px 90px;background:linear-gradient(145deg,#e8f3f2,#b8dce3 65%,#87b6c3);border:1px solid #c5d9d5}.hero>*{position:relative;z-index:1}.hero:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:75px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%235c8d78' d='M0 75 Q120 0 240 58 T480 50 T720 55 T1000 25 V100 H0Z'/%3E%3Cpath fill='%233c7188' d='M0 80 Q200 45 400 78 T800 65 T1000 72 V100 H0Z'/%3E%3Cpath fill='%23d4e9e9' d='M0 92 Q250 70 500 90 T1000 86 V100 H0Z'/%3E%3C/svg%3E") center/100% 100%}.eyebrow{font-weight:800;letter-spacing:.15em;color:var(--green);font-size:13px}.hero h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(34px,6vw,65px);line-height:1.05;color:var(--ink);margin:14px 0}.hero h1 span{display:block;font-family:system-ui,sans-serif;font-style:normal;font-size:.54em;margin-top:12px}.subtitle{color:#244b58;font-size:15px}.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:20px 0;color:var(--ink);font-weight:700}.route span{background:#e0ebd6;padding:5px 13px;border-radius:24px}.route span:nth-of-type(3){background:var(--gold)}nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}nav a,.map-controls button{border:1px solid #cbd8ce;background:#fffdf6;border-radius:22px;padding:8px 16px;color:var(--ink);font-weight:700;text-decoration:none;font:inherit;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 4px 15px #483c2010}.card h2{font-size:20px;line-height:1.4;color:white;background:var(--ink);padding:12px 16px;border-radius:10px 20px 20px 10px;margin:0 0 18px}.grid .card:nth-child(2) h2{background:var(--green)}.slot{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;position:relative;border-left:2px solid #9cb39b;padding:0 0 18px 14px;margin-left:5px}.slot:before{content:"";position:absolute;width:9px;height:9px;background:var(--green);border:2px solid var(--paper);border-radius:50%;left:-7px;top:8px}.slot:last-child{padding-bottom:0}.slot .time{font-weight:800;background:#f9e3a9;color:#463c22;border-radius:12px;text-align:center;align-self:start;font-variant-numeric:tabular-nums}.slot .place{font-weight:750;color:var(--ink);overflow-wrap:anywhere}.slot .note{grid-column:2;color:#52645c;font-size:14px;overflow-wrap:anywhere}.slot .note a{color:#246478;text-decoration:underline;text-underline-offset:3px}.legend,.map-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.dot{width:12px;height:12px;border-radius:50%}.badge{display:inline-flex;align-items:center;gap:6px;background:#f2ecdf;border-radius:20px;padding:5px 10px}#map{height:560px;border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid #cbd8ce}.num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;color:white;border:2px solid white;box-shadow:0 1px 5px #0005}.num.red{background:#b36b38}.num.blue{background:#28738e}.small{font-size:13px;color:#58675e}.closing{text-align:center;background:#f9e3a9;padding:20px;border-radius:12px;color:var(--ink);font-size:20px;font-weight:700}.tips-list li{margin-bottom:8px}@media(max-width:760px){.wrap{padding:12px}.hero{padding:25px 20px 75px}.grid{grid-template-columns:1fr;gap:0}.card{padding:14px}.card h2{font-size:17px}.slot{grid-template-columns:60px 1fr;gap:4px 9px}#map{height:420px}.route{font-size:12px}}@media print{nav,.map-controls{display:none}.card{break-inside:avoid;box-shadow:none}}</style>
 </head>
 <body>
 <div class="wrap">
-  <h1 id="title">Lake Macquarie 周末行程</h1>
-  <div id="subtitle" class="subtitle">出发：悉尼｜住宿：Little National Hotel Newcastle｜两天一晚 · 自驾</div>
-
+  <header class="hero"><div class="eyebrow">TRAVEL JOURNAL · NSW · 悉尼出发</div><h1 id="title">Lake Macquarie &amp; Newcastle<span>周末自驾游</span></h1>
+  <div id="subtitle" class="subtitle">出发：悉尼｜住宿：Little National Hotel Newcastle｜两天一晚 · 自驾</div></header>
+<div class="route"><span>悉尼</span> → <span>湖东岸</span> → <span>Newcastle</span> → <span>湖西岸</span> → <span>悉尼</span></div><nav aria-label="页面导航"><a href="#itinerary">01 / 02 行程时间轴</a><a href="#map-section">03 互动地图</a><a href="#tips-section">04 实用提醒</a></nav>
   <div id="itinerary"></div>
 
-  <section class="card">
+  <section class="card" id="map-section">
     <h2 id="map-title">互动地图 · 标注编号</h2>
     <div class="legend">
-      <span class="badge"><span class="dot" style="background:#ef4444"></span> Day 1</span>
-      <span class="badge"><span class="dot" style="background:#3b82f6"></span> Day 2</span>
+      <span class="badge"><span class="dot" style="background:#b36b38"></span> Day 1</span>
+      <span class="badge"><span class="dot" style="background:#28738e"></span> Day 2</span>
     </div>
-    <div id="map"></div>
+    <div class="map-controls"><button type="button" data-day="all">全部路线</button><button type="button" data-day="1">Day 1</button><button type="button" data-day="2">Day 2</button></div><div id="map" aria-label="两天自驾路线地图"></div><p class="small">连线为景点之间的示意路线，并非实际道路导航。点击编号查看地点。</p>
   </section>
 
-  <section class="card">
+  <section class="card" id="tips-section">
     <h2 id="tips-title">潮汐与安全提示</h2>
-    <ul id="tips-list"></ul>
-  </section>
+    <ul id="tips-list" class="tips-list"></ul>
+  </section><footer class="closing">两天时间，看看海，也看看湖。 ♡</footer>
 </div>
 
 <script>
 // —— 中文行程内容 ——
 const data={
   zh:{
-    title:"Lake Macquarie 周末行程",
+    title:"Lake Macquarie &amp; Newcastle<span>周末自驾游</span>",
     subtitle:"出发：悉尼｜住宿：Little National Hotel Newcastle｜两天一晚 · 自驾",
-    mapTitle:"互动地图 · 标注编号",
+    mapTitle:"03 互动地图 · 标注编号",
     itinerary:`
     <div class="grid">
       <section class="card">
-        <h2>周六 · 9:00 出发（南到北，不走回头路）</h2>
+        <h2>01 周六 · 沿海向北</h2>
         <div class="slot"><div class="time">09:00</div><div class="place">悉尼出发（M1）</div><div class="note">走 M1 太平洋高速，全程约 1.5–2 小时到 Lake Macquarie 区域</div></div>
         <div class="slot"><div class="time">10:45</div><div class="place">Catherine Hill Bay</div><div class="note">19 世纪采煤小镇遗址，<a href="https://maps.google.com/?q=Catherine+Hill+Bay+Jetty" target="_blank" rel="noopener">导航到 Jetty</a> 拍照更好</div></div>
-        <div class="slot"><div class="time">11:30</div><div class="place">Caves Beach</div><div class="note">注意查好低潮时间，前后 1–2 小时仍可入洞 但注意浪高、防滑；<a href="https://maps.google.com/?q=Caves+Beach+Lookout" target="_blank" rel="noopener">直达 Caves Beach Lookout 车位</a></div></div>
+        <div class="slot"><div class="time">11:30</div><div class="place">Caves Beach</div><div class="note">提前查低潮与海况，仅在低潮且海况安全时探洞，注意防滑；<a href="https://maps.google.com/?q=Caves+Beach+Lookout" target="_blank" rel="noopener">直达 Caves Beach Lookout 车位</a></div></div>
         <div class="slot"><div class="time">12:30</div><div class="place">Swansea RSL 午餐</div><div class="note">湖景+大份量，价格合理；<a href="https://maps.google.com/?q=Swansea+RSL" target="_blank" rel="noopener">导航点</a>，建议停留 1.5 小时</div></div>
         <div class="slot"><div class="time">14:00</div><div class="place">Swansea Channel</div><div class="note"><a href="https://maps.app.goo.gl/yjs9YmFYQ8HCABGZ8">湖道边观景休息</a>，午餐后散步消食</div></div>
         <div class="slot"><div class="time">15:00</div><div class="place">Belmont 湖景甜品</div><div class="note">推荐 <a href="https://maps.google.com/?q=Lake+Macquarie+Yacht+Club" target="_blank" rel="noopener">Lake Macquarie Yacht Club</a> 吃甜品，看湖景</div></div>
@@ -74,7 +54,7 @@ const data={
       </section>
 
       <section class="card">
-        <h2>周日 · 11:00 出发（丰富返程线路）</h2>
+        <h2>02 周日 · 湖西岸返程</h2>
         <div class="slot"><div class="time">09:00</div><div class="place">Newcastle 早餐 & 自由活动</div><div class="note">Bathers Way 海滨步道；或 Darby Street 早餐</div></div>
         <div class="slot"><div class="time">11:00</div><div class="place">退房出发</div><div class="note">沿湖西岸南下</div></div>
         <div class="slot"><div class="time">11:30</div><div class="place">Warners Bay</div><div class="note">湖畔步道 & 咖啡</div></div>
@@ -83,11 +63,11 @@ const data={
         <div class="slot"><div class="time">14:00</div><div class="place">返程悉尼</div><div class="note">预计 16:30 抵达</div></div>
       </section>
     </div>`,
-    tipsTitle:"潮汐与安全提示",
+    tipsTitle:"04 实用提醒 · 潮汐与安全",
     tips:[
-      "最佳探洞时段为前后 1–2 小时",
+      "提前查低潮时间及海况，仅在低潮且安全时探洞。",
       "即使接近低潮，也要看浪高和回水情况；安全第一。",
-      "穿防滑鞋，避免浪大时进入洞口。"
+      "穿防滑鞋，避免浪大时进入洞口。","携带防晒用品和饮水，出发前确认餐厅营业时间。"
     ]
   }
 };
@@ -121,14 +101,13 @@ const day2=[
   {n:5,name:"Sydney",lat:-33.8688,lon:151.2093}
 ];
 
-const map=L.map('map').setView([-33.2,151.6],9);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-const numIcon=(num,color)=>L.divIcon({className:'num '+color,html:`<div class="num ${color}">${num}</div>`,iconSize:[28,28],iconAnchor:[14,14]});
-L.polyline(day1.map(p=>[p.lat,p.lon]),{color:'#ef4444',weight:4,opacity:.9}).addTo(map);
-day1.forEach(p=>L.marker([p.lat,p.lon],{icon:numIcon(p.n,'red'),title:`Day 1 - ${p.n}. ${p.name}`}).addTo(map));
-L.polyline(day2.map(p=>[p.lat,p.lon]),{color:'#3b82f6',weight:4,opacity:.9}).addTo(map);
-day2.forEach(p=>L.marker([p.lat,p.lon],{icon:numIcon(p.n,'blue'),title:`Day 2 - ${p.n}. ${p.name}`}).addTo(map));
-map.fitBounds(L.latLngBounds([...day1.map(p=>[p.lat,p.lon]),...day2.map(p=>[p.lat,p.lon])]).pad(0.08));
+const map=L.map('map',{scrollWheelZoom:false}).setView([-33.2,151.6],9);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const numIcon=(num,color)=>L.divIcon({className:'',html:'<div class="num '+color+'">'+num+'</div>',iconSize:[28,28],iconAnchor:[14,14]});
+const layers=[L.layerGroup().addTo(map),L.layerGroup().addTo(map)];
+[day1,day2].forEach((points,i)=>{const color=i?'#28738e':'#b36b38';L.polyline(points.map(p=>[p.lat,p.lon]),{color,weight:4,opacity:.85}).addTo(layers[i]);points.forEach(p=>{const marker=L.marker([p.lat,p.lon],{icon:numIcon(p.n,i?'blue':'red'),title:'Day '+(i+1)+' · '+p.name}).addTo(layers[i]);const popup=document.createElement('div');const label=document.createElement('strong');label.textContent='Day '+(i+1)+' · '+p.n+'. '+p.name;popup.append(label,document.createElement('br'));const link=document.createElement('a');link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name.replace(/出发.*|早餐/g,'').trim());link.target='_blank';link.rel='noopener';link.textContent='Google Maps';popup.append(link);marker.bindPopup(popup);});});
+function showDay(day){layers.forEach((layer,i)=>{if(day==='all'||day===String(i+1)){if(!map.hasLayer(layer))layer.addTo(map);}else map.removeLayer(layer);});const points=day==='1'?day1:day==='2'?day2:[...day1,...day2];map.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lon])).pad(.08));document.querySelectorAll('[data-day]').forEach(b=>{const active=b.dataset.day===day;b.setAttribute('aria-pressed',String(active));b.style.background=active?'#f5d78c':'';});}
+document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>showDay(b.dataset.day)));showDay('all');
 </script>
 </body>
 </html>
